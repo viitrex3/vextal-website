@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vextal — Premium Web Design für Unternehmen</title>
+    <meta name="description" content="Vextal baut moderne, individuelle Websites für Unternehmen, die online ernst genommen werden wollen — klar strukturiert, schnell geladen, individuell gestaltet.">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content="website">
+    <meta property="og:title"       content="Vextal — Premium Web Design">
+    <meta property="og:description" content="Individuelle Websites, die Kunden gewinnen. Kein Template, keine Baukastenlösung.">
+    <meta property="og:image"       content="/og-image.jpg">
+    <meta property="og:url"         content="https://vextal.de">
+    <meta property="og:locale"      content="de_DE">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card"        content="summary_large_image">
+    <meta name="twitter:title"       content="Vextal — Premium Web Design">
+    <meta name="twitter:description" content="Individuelle Websites, die Kunden gewinnen.">
+    <meta name="twitter:image"       content="/og-image.jpg">
+
+    <!-- Favicon: SVG inline → works everywhere, no file needed -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234c4aca'/><text x='50' y='78' font-size='72' font-family='sans-serif' font-weight='900' text-anchor='middle' fill='white'>V</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://esm.sh" crossorigin>
+    <link rel="modulepreload" href="https://esm.sh/cobe@0.6.3" crossorigin>
+    <!-- Canonical -->
+    <link rel="canonical" href="https://vextal.de">
+
+    <!-- Inter + Manrope combined (1 request) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Material Symbols separate (different loading mechanism) -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet">
+
+    <!-- Schema.org structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Vextal",
+      "description": "Individuelle Websites für Unternehmen, die online ernst genommen werden wollen — klar strukturiert, schnell geladen, individuell gestaltet.",
+      "url": "https://vextal.de",
+      "email": "info@vextal.de",
+      "serviceType": ["Web Design", "UX Design", "Brand Identity", "SEO"],
+      "areaServed": { "@type": "Country", "name": "Germany" },
+      "inLanguage": "de",
+      "priceRange": "$$",
+      "knowsLanguage": ["de", "en"]
+    }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4c4aca',
+                        'primary-light': '#6664e4',
+                        'primary-pale': '#e2dfff',
+                        'primary-dim': '#c2c1ff',
+                        fg: '#1a1c1d',
+                        bg: '#f9f9fb',
+                        surface: '#ffffff',
+                        'surface-low': '#f3f3f5',
+                        'surface-mid': '#eeeef0',
+                        'surface-high': '#e8e8ea',
+                        muted: '#414755',
+                        border: '#c1c6d7',
+                    },
+                    fontFamily: {
+                        display: ['Manrope', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { background: #f9f9fb; color: #1a1c1d; font-family: 'Inter', sans-serif; overflow-x: hidden; cursor: none; }
+
+        /* ── Scroll Progress ── */
+        #scroll-bar {
+            position: fixed; top: 0; left: 0; height: 2px;
+            background: linear-gradient(90deg, #4c4aca, #9089f5);
+            z-index: 300; width: 0%; pointer-events: none;
+            transition: width 0.08s linear;
+        }
+
+        /* ── Cursor Trail ── */
+        .cur-trail {
+            position: fixed; width: 6px; height: 6px;
+            border-radius: 50%; background: #4c4aca;
+            pointer-events: none; z-index: 9997;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.4s ease;
+        }
+
+        /* ── Scroll-to-top progress ring ── */
+        #fab-top { position: relative; overflow: visible; }
+        #fab-progress {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(-90deg);
+            pointer-events: none;
+        }
+        #fab-progress circle {
+            fill: none; stroke: #4c4aca; stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-dasharray: 100; stroke-dashoffset: 100;
+            transition: stroke-dashoffset 0.1s linear;
+        }
+
+        /* ── Form success ── */
+        #form-success {
+            display: none; flex-direction: column; align-items: center;
+            justify-content: center; gap: 1rem; padding: 3rem 1rem;
+            text-align: center;
+        }
+        #form-success .success-icon {
+            width: 4rem; height: 4rem; border-radius: 50%;
+            background: rgba(76,74,202,0.1);
+            display: flex; align-items: center; justify-content: center;
+            animation: popIn 0.5s cubic-bezier(0.16,1,0.3,1);
+        }
+        @keyframes popIn {
+            from { transform: scale(0); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+        /* ── Custom Cursor ── */
+        #cur-dot {
+            position: fixed; width: 8px; height: 8px;
+            background: #4c4aca; border-radius: 50%;
+            pointer-events: none; z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.2s ease, transform 0.15s ease;
+        }
+        #cur-ring {
+            position: fixed; width: 38px; height: 38px;
+            border: 1.5px solid rgba(76,74,202,0.45);
+            border-radius: 50%; pointer-events: none; z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease,
+                        background 0.3s ease, border-color 0.3s ease;
+        }
+        #cur-ring.hovering {
+            width: 56px; height: 56px;
+            background: rgba(76,74,202,0.08);
+            border-color: rgba(76,74,202,0.25);
+        }
+        #cur-dot.hovering { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+
+        /* ── Portfolio custom cursor ── */
+        #port-cursor {
+            position: fixed; pointer-events: none; z-index: 9999;
+            background: #fff; color: #1a1c1d;
+            font-family: 'Manrope', sans-serif; font-weight: 800;
+            font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+            padding: 0.6rem 1.1rem; border-radius: 9999px;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease;
+            opacity: 0; white-space: nowrap;
+        }
+        #port-cursor.visible {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        /* ── Preloader ── */
+        #preloader {
+            position: fixed; inset: 0; background: #1a1c1d;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 10000; flex-direction: column; gap: 1rem;
+        }
+        #preloader .pl-logo {
+            font-family: 'Manrope', sans-serif;
+            font-size: 2.25rem; font-weight: 900;
+            color: white; letter-spacing: -0.04em;
+            overflow: hidden;
+        }
+        #preloader .pl-logo span { display: inline-block; }
+        #preloader .pl-bar-wrap {
+            width: 180px; height: 2px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;
+        }
+        #preloader .pl-bar {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #4c4aca, #9089f5);
+            border-radius: 2px;
+        }
+
+        /* ── Floating Nav ── */
+        #main-nav {
+            position: fixed; top: 1.25rem;
+            left: 50%; transform: translateX(-50%);
+            z-index: 100;
+            width: calc(100% - 2.5rem); max-width: 1100px;
+            background: rgba(249,249,251,0.72);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(193,198,215,0.25);
+            border-radius: 9999px;
+            padding: 0.7rem 1.25rem;
+        }
+        #main-nav .nav-inner {
+            display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+        }
+        .nav-logo {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 800; font-size: 1.125rem;
+            letter-spacing: 0.04em; color: #1a1c1d;
+            text-decoration: none;
+        }
+        .nav-logo .v-mark {
+            color: #4c4aca;
+            transition: color 0.3s ease;
+        }
+        .nav-logo:hover .v-mark {
+            color: #7b79ef;
+        }
+        .nav-links { display: flex; align-items: center; gap: 2rem; }
+        .nav-links a {
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.8125rem; font-weight: 600;
+            color: #414755; text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .nav-links a:hover { color: #1a1c1d; }
+        .nav-cta {
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.8rem; font-weight: 700;
+            letter-spacing: 0.06em; text-transform: uppercase;
+            color: white; text-decoration: none;
+            background: linear-gradient(135deg, #4c4aca, #6664e4);
+            padding: 0.6rem 1.4rem;
+            border-radius: 9999px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+        .nav-cta:hover { opacity: 0.85; transform: scale(0.97); }
+
+        /* ── Gradient text ── */
+        .text-grad {
+            background: linear-gradient(135deg, #4c4aca 0%, #7b79f0 50%, #9089f5 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── Glass ── */
+        .glass {
+            background: rgba(255,255,255,0.88);
+            border: 1px solid rgba(193,198,215,0.3);
+        }
+
+        /* ── Ambient shadow ── */
+        .s-ambient { box-shadow: 0 40px 80px -20px rgba(26,28,29,0.07), 0 8px 24px -8px rgba(76,74,202,0.05); }
+        .s-ambient-lg { box-shadow: 0 60px 120px -30px rgba(26,28,29,0.1), 0 16px 48px -12px rgba(76,74,202,0.08); }
+
+        /* ── Reveal on scroll ── */
+        .reveal { opacity: 0; transform: translateY(28px); }
+        .reveal.in { opacity: 1; transform: translateY(0); transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1); }
+
+        /* ── Hero ── */
+        .hero-word { display: inline-block; transform: translateY(115%); }
+        #hero-sub, #hero-ctas, #hero-mockup { opacity: 0; }
+        .hero-orb {
+            position: absolute; border-radius: 50%;
+            filter: blur(90px); pointer-events: none;
+        }
+        #scroll-hint { transition: opacity 0.5s ease; }
+
+        /* ── Marquee ── */
+        .mq-track {
+            display: flex; gap: 2.5rem; align-items: center;
+            animation: mq-run 28s linear infinite;
+            white-space: nowrap; will-change: transform;
+        }
+        .mq-track:hover { animation-play-state: paused; }
+        @keyframes mq-run {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* ── Bento ── */
+        .bento {
+            border-radius: 2rem; position: relative; overflow: hidden;
+            transition: transform 0.45s cubic-bezier(0.16,1,0.3,1),
+                        box-shadow 0.45s cubic-bezier(0.16,1,0.3,1);
+        }
+        .bento:hover { transform: translateY(-7px); }
+        .bento:hover.glass { box-shadow: 0 40px 80px -20px rgba(26,28,29,0.11), 0 12px 32px -8px rgba(76,74,202,0.1); }
+
+        /* ── Portfolio Full Width ── */
+        .port-card-fw { cursor: pointer; }
+        .port-card-fw .pfw-bg { transition: transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+        .port-card-fw:hover .pfw-bg { transform: scale(1.05); }
+        .port-card-fw .pfw-info { transition: transform 0.5s cubic-bezier(0.16,1,0.3,1); }
+        .port-card-fw:hover .pfw-info { transform: translateY(-6px); }
+        .port-card-fw .pfw-arrow {
+            opacity: 0;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            transform: translateX(-6px) translateY(6px);
+        }
+        .port-card-fw:hover .pfw-arrow { opacity: 1; transform: translateX(0) translateY(0); }
+
+        /* ── Testimonial marquee ── */
+        .tm-track {
+            display: flex; gap: 1.25rem;
+            animation: mq-run 45s linear infinite;
+            will-change: transform;
+        }
+        .tm-track:hover { animation-play-state: paused; }
+
+        /* ── Magnetic btn ── */
+        .mag-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+        /* ── Float label inputs ── */
+        .fl { position: relative; }
+        .fl input, .fl textarea {
+            width: 100%;
+            background: #f3f3f5; border: none;
+            border-radius: 1rem; outline: none;
+            padding: 1.5rem 1.25rem 0.625rem;
+            font-size: 0.9375rem; font-family: 'Inter', sans-serif;
+            color: #1a1c1d; resize: none;
+            transition: background 0.25s ease, box-shadow 0.25s ease;
+        }
+        .fl input:focus, .fl textarea:focus {
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(76,74,202,0.15), 0 20px 40px -10px rgba(26,28,29,0.07);
+        }
+        .fl label {
+            position: absolute; top: 1rem; left: 1.25rem;
+            font-size: 0.875rem; color: #717786;
+            pointer-events: none;
+            transition: all 0.2s cubic-bezier(0.16,1,0.3,1);
+        }
+        .fl input:focus + label,
+        .fl input:not(:placeholder-shown) + label,
+        .fl textarea:focus + label,
+        .fl textarea:not(:placeholder-shown) + label {
+            top: 0.4rem; font-size: 0.65rem;
+            color: #4c4aca; font-weight: 700;
+            letter-spacing: 0.07em; text-transform: uppercase;
+        }
+
+        /* ── Chip ── */
+        .chip {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.35rem 0.85rem; background: #eeeef0;
+            border-radius: 9999px; font-size: 0.72rem;
+            font-weight: 700; letter-spacing: 0.06em;
+            text-transform: uppercase; color: #414755;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        .chip:hover { background: #4c4aca; color: #fff; }
+
+        /* ── Section label ── */
+        .slbl {
+            display: block; font-size: 0.68rem; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase; color: #4c4aca;
+        }
+
+        /* ── Counter ── */
+        @keyframes cnt-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+        /* ── FAQ accordion ── */
+        .faq-item { background:#fff; border-radius:1.25rem; overflow:hidden; }
+        .faq-q {
+            width:100%; display:flex; justify-content:space-between; align-items:center;
+            padding:1.5rem 1.75rem; background:none; border:none; cursor:pointer;
+            font-family:'Manrope',sans-serif; font-weight:700; font-size:1rem;
+            color:#1a1c1d; text-align:left; gap:1rem;
+        }
+        .faq-q .faq-icon { font-size:1.2rem; color:#4c4aca; flex-shrink:0; transition:transform 0.35s cubic-bezier(0.16,1,0.3,1); }
+        .faq-item.open .faq-icon { transform:rotate(180deg); }
+        .faq-body { max-height:0; overflow:hidden; transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1); }
+        .faq-item.open .faq-body { max-height:260px; }
+        .faq-body-inner { padding:0 1.75rem 1.5rem; color:#414755; font-size:0.9rem; line-height:1.8; }
+
+        /* ── Floating action buttons ── */
+        #fab-wrap {
+            position:fixed; bottom:1.75rem; right:1.75rem;
+            display:flex; flex-direction:column; gap:0.75rem;
+            z-index:150; align-items:center;
+        }
+        .fab {
+            width:3rem; height:3rem; border-radius:50%; border:none;
+            display:flex; align-items:center; justify-content:center;
+            cursor:pointer; box-shadow:0 8px 24px -6px rgba(0,0,0,0.2);
+            transition:transform 0.25s ease, opacity 0.25s ease;
+            text-decoration:none;
+        }
+        .fab:hover { transform:scale(1.1); }
+        #fab-top { background:#1a1c1d; opacity:0; pointer-events:none; transition:opacity 0.3s ease, transform 0.25s ease; }
+        #fab-top.visible { opacity:1; pointer-events:all; }
+        #fab-wa { background:#25d366; }
+        #fab-wa svg { width:1.3rem; height:1.3rem; fill:#fff; }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f9f9fb; }
+        ::-webkit-scrollbar-thumb { background: #c1c6d7; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4c4aca; }
+
+        /* ── Active nav link ── */
+        .nav-links a.nav-active { color: #1a1c1d; }
+        .nav-links a.nav-active::after {
+            content: '';
+            display: block;
+            width: 4px; height: 4px;
+            background: #4c4aca;
+            border-radius: 50%;
+            margin: 2px auto 0;
+        }
+
+        /* ── Hamburger button ── */
+        #nav-burger {
+            display: none; flex-direction: column;
+            gap: 5px; cursor: pointer;
+            background: none; border: none; padding: 4px;
+        }
+        #nav-burger span {
+            display: block; width: 22px; height: 2px;
+            background: #1a1c1d; border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        #nav-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        #nav-burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        #nav-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ── Mobile full-screen menu ── */
+        #mobile-menu {
+            position: fixed; inset: 0;
+            background: #f9f9fb;
+            z-index: 98; /* below nav (100) */
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 0.25rem;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        #mobile-menu.open { opacity: 1; pointer-events: all; }
+        #mobile-menu a {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 900; font-size: clamp(2rem, 8vw, 3rem);
+            color: #1a1c1d; text-decoration: none;
+            letter-spacing: -0.03em;
+            padding: 0.5rem 1.5rem;
+            transition: color 0.2s ease;
+        }
+        #mobile-menu a:hover { color: #4c4aca; }
+        #mobile-menu .mob-cta {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, #4c4aca, #6664e4);
+            color: #fff !important;
+            padding: 1rem 2.5rem !important;
+            border-radius: 9999px;
+            font-size: 0.875rem !important;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* ── GDPR banner ── */
+        #gdpr-banner {
+            position: fixed; bottom: 1.25rem; left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 2.5rem); max-width: 680px;
+            background: #1a1c1d; color: #fff;
+            border-radius: 1.5rem;
+            padding: 1.1rem 1.5rem;
+            display: flex; align-items: center;
+            gap: 1.25rem; flex-wrap: wrap;
+            z-index: 200;
+            box-shadow: 0 20px 60px -10px rgba(26,28,29,0.35);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        #gdpr-banner.hidden {
+            opacity: 0; transform: translateX(-50%) translateY(120%);
+            pointer-events: none;
+        }
+        #gdpr-banner p {
+            flex: 1; font-size: 0.8rem;
+            color: rgba(255,255,255,0.6); line-height: 1.6;
+            min-width: 200px;
+        }
+        #gdpr-accept {
+            background: #fff; color: #1a1c1d;
+            border: none; border-radius: 9999px;
+            padding: 0.55rem 1.4rem;
+            font-family: 'Manrope', sans-serif;
+            font-size: 0.78rem; font-weight: 700;
+            letter-spacing: 0.05em; text-transform: uppercase;
+            cursor: pointer; flex-shrink: 0;
+            transition: background 0.2s ease;
+        }
+        #gdpr-accept:hover { background: #e8e8ea; }
+
+        /* ── Hide cursor on touch devices ── */
+        @media (hover: none) {
+            body { cursor: auto !important; }
+            #cur-dot, #cur-ring, #port-cursor, .cur-trail { display: none !important; }
+        }
+
+        /* ── Mobile breakpoint ── */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-cta   { display: none; }
+            #nav-burger { display: flex; }
+
+            /* Grid stacking */
+            .bento-grid { grid-template-columns: 1fr !important; }
+            .bento-grid > * { grid-column: span 1 !important; min-height: auto !important; }
+            .process-grid { grid-template-columns: 1fr 1fr !important; gap: 1.75rem !important; }
+            .warum-grid { grid-template-columns: 1fr !important; }
+            .contact-grid { grid-template-columns: 1fr !important; gap: 2rem !important; }
+            .contact-grid > *:first-child { position: static !important; }
+            .form-row-grid { grid-template-columns: 1fr !important; }
+
+            /* Portfolio card info padding */
+            .pfw-info { padding: 1.5rem !important; }
+            .port-card-fw { aspect-ratio: 4/3 !important; }
+
+            /* Hero padding */
+            #hero { padding: 7rem 1.25rem 4rem !important; }
+
+            /* Nav logo mobile */
+            .nav-logo img { height: 75px !important; margin: -22px 0 !important; }
+
+            /* Mobile badge cards below mockup */
+            .mobile-badges { display: flex !important; }
+
+            /* Section padding */
+            #services, #process, #work { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+
+            /* CTA dark section */
+            #cta-section { padding: 6rem 1.25rem !important; }
+
+            /* Preloader logo */
+            #preloader .pl-logo img { height: 150px !important; margin: -35px 0 !important; }
+        }
+
+        @media (max-width: 480px) {
+            .process-grid { grid-template-columns: 1fr !important; }
+        }
+
+        /* ── Orb animation ── */
+        @keyframes orb-float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.03); }
+        }
+        .orb-a { animation: orb-float 8s ease-in-out infinite; }
+        .orb-b { animation: orb-float 11s ease-in-out infinite reverse; }
+        .orb-c { animation: orb-float 14s ease-in-out infinite 2s; }
+    </style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div id="scroll-bar"></div>
+
+<!-- Custom Cursor -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+<div id="port-cursor">View →</div>
+
+<!-- Page Transition Overlay -->
+<div id="page-overlay" style="position:fixed;inset:0;background:#1a1c1d;z-index:99999;pointer-events:none;opacity:1;transition:opacity 0.5s ease;"></div>
+
+<!-- ═══════════════════ PRELOADER ═══════════════════ -->
+<div id="preloader">
+    <div class="pl-logo"><img src="assets/images/VEXTAL_LOGO-removebg-preview.png" alt="Vextal" style="height:200px;width:auto;display:block;filter:brightness(0) invert(1);margin:-50px 0;"></div>
+    <div class="pl-bar-wrap"><div class="pl-bar" id="pl-bar"></div></div>
+</div>
+
+<!-- ═══════════════════ MOBILE MENU ═══════════════════ -->
+<div id="mobile-menu">
+    <a href="#services" class="mob-link">Services</a>
+    <a href="#process"  class="mob-link">Prozess</a>
+    <a href="#work"     class="mob-link">Work</a>
+    <a href="#contact"  class="mob-link">Kontakt</a>
+    <a href="#contact"  class="mob-link mob-cta">Projekt starten</a>
+</div>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav id="main-nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo"><img src="assets/images/VEXTAL_LOGO-removebg-preview.png" alt="Vextal" style="height:100px;width:auto;display:block;margin:-28px 0;"></a>
+        <div class="nav-links">
+            <a href="#services" data-nav="services">Services</a>
+            <a href="#process"  data-nav="process">Prozess</a>
+            <a href="#work"     data-nav="work">Work</a>
+            <a href="#contact"  data-nav="contact">Kontakt</a>
+        </div>
+        <a href="#contact" class="nav-cta">Projekt starten</a>
+        <button id="nav-burger" aria-label="Menü öffnen">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ═══════════════════ GDPR BANNER ═══════════════════ -->
+<div id="gdpr-banner">
+    <p>Diese Website verwendet ausschließlich technisch notwendige Cookies — kein Tracking, keine Werbung.</p>
+    <button id="gdpr-accept">Verstanden</button>
+</div>
+
+<!-- ═══════════════════ FLOATING BUTTONS ═══════════════════ -->
+<div id="fab-wrap">
+    <!-- Scroll to top -->
+    <button id="fab-top" class="fab" aria-label="Nach oben scrollen" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <span class="material-symbols-outlined" style="color:#fff;font-size:1.2rem;">arrow_upward</span>
+        <svg id="fab-progress" width="52" height="52" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="23" id="fab-progress-circle"/>
+        </svg>
+    </button>
+    <!-- WhatsApp — replace +4915252068145 with your number -->
+    <a id="fab-wa" class="fab" href="https://wa.me/4915252068145?text=Hallo%20Vextal%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20neue%20Website." target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+</div>
+
+<main>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero" style="position:relative; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 9rem 1.5rem 6rem; overflow:clip;">
+
+    <!-- Background orbs -->
+    <div class="hero-orb orb-a" style="width:640px;height:640px;background:rgba(76,74,202,0.07);top:-120px;right:-160px;"></div>
+    <div class="hero-orb orb-b" style="width:440px;height:440px;background:rgba(102,100,228,0.05);bottom:-80px;left:-180px;"></div>
+    <div class="hero-orb orb-c" style="width:280px;height:280px;background:rgba(76,74,202,0.04);top:35%;left:5%;"></div>
+
+    <div style="position:relative; z-index:10; max-width:1100px; margin:0 auto; width:100%;">
+
+        <!-- Badge -->
+        <div style="display:flex; justify-content:center; margin-bottom:2.5rem;" id="hero-badge">
+            <span class="chip" style="font-size:0.7rem;">
+                <span style="width:6px;height:6px;border-radius:50%;background:#4c4aca;display:inline-block;"></span>
+                Premium Web Design · 2026
+            </span>
+        </div>
+
+        <!-- Headline -->
+        <div style="text-align:center; margin-bottom:1.75rem; overflow:visible;">
+            <h1 style="font-family:'Manrope',sans-serif; font-weight:900; line-height:0.91; letter-spacing:-0.04em; color:#1a1c1d;" class="hero-h1">
+                <span style="display:block; overflow:hidden; padding-bottom:0.06em;">
+                    <span class="hero-word" style="font-size:clamp(3.75rem,10.5vw,9rem);">Websites, die</span>
+                </span>
+                <span style="display:block; overflow:hidden; padding-bottom:0.06em;">
+                    <span class="hero-word" style="font-size:clamp(3.75rem,10.5vw,9rem);">Kunden</span>
+                </span>
+                <span id="gewinnen-wrap" style="display:block; overflow:visible; padding-top:0.1em; margin-top:-0.1em;">
+                    <span id="gewinnen-text" class="hero-word text-grad" style="font-size:clamp(3.75rem,10.5vw,9rem); line-height:1.4; display:block;">gewinnen.</span>
+                </span>
+            </h1>
+        </div>
+
+        <!-- Sub -->
+        <p id="hero-sub" style="text-align:center; color:#414755; font-size:clamp(1rem,1.8vw,1.2rem); max-width:540px; margin:0 auto 3rem; line-height:1.7;">
+            Vextal baut moderne, professionelle Webauftritte für Unternehmen, die online ernst genommen werden wollen — klar strukturiert, schnell geladen, individuell gestaltet.
+        </p>
+
+        <!-- CTAs -->
+        <div id="hero-ctas" style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:5rem;">
+            <a href="#contact" class="mag-btn" style="background:linear-gradient(135deg,#4c4aca,#6664e4); color:#fff; padding:1.1rem 2.5rem; border-radius:9999px; font-family:'Manrope',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; text-decoration:none; box-shadow:0 20px 50px -10px rgba(76,74,202,0.35);">
+                Kostenloses Erstgespräch
+            </a>
+            <a href="#services" style="display:inline-flex; align-items:center; gap:0.5rem; padding:1.1rem 2.25rem; border-radius:9999px; font-family:'Manrope',sans-serif; font-size:0.8rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; text-decoration:none; background:#eeeef0; color:#1a1c1d; transition:background 0.2s;">
+                Leistungen ansehen
+                <span class="material-symbols-outlined" style="font-size:1rem;">arrow_forward</span>
+            </a>
+        </div>
+
+        <!-- Browser mockup -->
+        <div id="hero-mockup" style="position:relative; max-width:860px; margin:0 auto;">
+            <!-- Glow -->
+            <div style="position:absolute; inset:-1rem; background:linear-gradient(135deg,rgba(76,74,202,0.12),rgba(102,100,228,0.1)); border-radius:2.5rem; filter:blur(40px);"></div>
+            <!-- Window -->
+            <div class="glass s-ambient-lg" style="position:relative; border-radius:2rem; overflow:hidden;">
+                <!-- Chrome bar -->
+                <div style="display:flex; align-items:center; gap:0.75rem; padding:0.875rem 1.25rem; background:rgba(243,243,245,0.85); border-bottom:1px solid rgba(193,198,215,0.15);">
+                    <div style="display:flex; gap:6px;">
+                        <div style="width:11px;height:11px;border-radius:50%;background:#ff5f57;"></div>
+                        <div style="width:11px;height:11px;border-radius:50%;background:#febc2e;"></div>
+                        <div style="width:11px;height:11px;border-radius:50%;background:#28c840;"></div>
+                    </div>
+                    <div style="flex:1; background:rgba(255,255,255,0.6); border-radius:0.5rem; padding:0.3rem 0.75rem; font-size:0.65rem; color:rgba(65,71,85,0.5); font-family:monospace; text-align:center;">
+                        vextal.studio ✦
+                    </div>
+                </div>
+                <!-- UI Content -->
+                <div style="background:linear-gradient(135deg,#0f0f16,#1a1535); aspect-ratio:16/9; position:relative; overflow:hidden; padding:2rem; display:flex; gap:1.25rem;">
+                    <!-- Left sidebar -->
+                    <div style="width:11rem; display:flex; flex-direction:column; gap:0.625rem; flex-shrink:0;">
+                        <div style="height:2rem; border-radius:0.75rem; background:rgba(255,255,255,0.08);"></div>
+                        <div style="height:1.5rem; border-radius:0.5rem; background:rgba(76,74,202,0.4); width:75%;"></div>
+                        <div style="height:1.5rem; border-radius:0.5rem; background:rgba(255,255,255,0.04);"></div>
+                        <div style="height:1.5rem; border-radius:0.5rem; background:rgba(255,255,255,0.04);"></div>
+                        <div style="height:1.5rem; border-radius:0.5rem; background:rgba(255,255,255,0.04); width:70%;"></div>
+                        <div style="margin-top:0.75rem; height:6rem; border-radius:1.25rem; background:rgba(76,74,202,0.2);"></div>
+                    </div>
+                    <!-- Main area -->
+                    <div style="flex:1; display:flex; flex-direction:column; gap:0.875rem;">
+                        <div style="display:flex; gap:0.75rem; height:7rem;">
+                            <div style="flex:2; border-radius:1.25rem; background:rgba(76,74,202,0.28);"></div>
+                            <div style="flex:2; border-radius:1.25rem; background:rgba(255,255,255,0.04);"></div>
+                            <div style="width:5rem; border-radius:1.25rem; background:rgba(255,255,255,0.03);"></div>
+                        </div>
+                        <div style="display:flex; gap:0.75rem;">
+                            <div style="flex:1; height:4rem; border-radius:1rem; background:rgba(255,255,255,0.04);"></div>
+                            <div style="flex:1; height:4rem; border-radius:1rem; background:rgba(255,255,255,0.06);"></div>
+                        </div>
+                        <div style="height:2rem; border-radius:0.75rem; background:linear-gradient(90deg,rgba(76,74,202,0.5),rgba(102,100,228,0.3)); width:38%;"></div>
+                    </div>
+                    <!-- Floating UI card (neutral, non-misleading) -->
+                    <div class="glass" style="position:absolute; bottom:1.5rem; right:1.5rem; border-radius:1.25rem; padding:1rem 1.25rem; min-width:10rem;">
+                        <div style="font-family:'Inter',sans-serif; font-size:0.65rem; color:rgba(255,255,255,0.5); margin-bottom:0.35rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;">Pagespeed</div>
+                        <div style="font-family:'Manrope',sans-serif; font-weight:900; font-size:1.75rem; color:#fff; letter-spacing:-0.04em;">99 / 100</div>
+                        <div style="margin-top:0.6rem; height:3px; background:rgba(255,255,255,0.08); border-radius:2px;">
+                            <div style="height:100%; width:99%; background:linear-gradient(90deg,#4c4aca,#6664e4); border-radius:2px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating badge cards -->
+            <div id="fc1" class="glass s-ambient" style="position:absolute; left:-3rem; top:38%; border-radius:1.25rem; padding:0.875rem 1.1rem; display:none;">
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <div style="width:2.5rem;height:2.5rem;border-radius:0.875rem;background:rgba(76,74,202,0.12);display:flex;align-items:center;justify-content:center;">
+                        <span class="material-symbols-outlined" style="font-size:1.1rem;color:#4c4aca;">check_circle</span>
+                    </div>
+                    <div>
+                        <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:0.9rem;letter-spacing:-0.02em;">Kein Template</div>
+                        <div style="font-size:0.7rem;color:#717786;margin-top:1px;">100% individuell</div>
+                    </div>
+                </div>
+            </div>
+            <div id="fc2" class="glass s-ambient" style="position:absolute; right:-3rem; top:20%; border-radius:1.25rem; padding:0.875rem 1.1rem; display:none;">
+                <div style="display:flex; align-items:center; gap:0.75rem;">
+                    <div style="width:2.5rem;height:2.5rem;border-radius:0.875rem;background:rgba(76,74,202,0.12);display:flex;align-items:center;justify-content:center;">
+                        <span class="material-symbols-outlined" style="font-size:1.1rem;color:#4c4aca;">chat</span>
+                    </div>
+                    <div>
+                        <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:0.9rem;letter-spacing:-0.02em;">Antwort &lt;24h</div>
+                        <div style="font-size:0.7rem;color:#717786;margin-top:1px;">Direkte Kommunikation</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile: badge cards below mockup -->
+    <div class="mobile-badges" style="display:none; gap:0.75rem; margin-top:1.25rem; max-width:860px; width:100%;">
+        <div class="glass s-ambient" style="flex:1; border-radius:1.25rem; padding:0.75rem 1rem;">
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+                <div style="width:2rem;height:2rem;border-radius:0.75rem;background:rgba(76,74,202,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <span class="material-symbols-outlined" style="font-size:0.9rem;color:#4c4aca;">check_circle</span>
+                </div>
+                <div>
+                    <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:0.8rem;letter-spacing:-0.01em;">Kein Template</div>
+                    <div style="font-size:0.65rem;color:#717786;">100% individuell</div>
+                </div>
+            </div>
+        </div>
+        <div class="glass s-ambient" style="flex:1; border-radius:1.25rem; padding:0.75rem 1rem;">
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+                <div style="width:2rem;height:2rem;border-radius:0.75rem;background:rgba(76,74,202,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <span class="material-symbols-outlined" style="font-size:0.9rem;color:#4c4aca;">chat</span>
+                </div>
+                <div>
+                    <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:0.8rem;letter-spacing:-0.01em;">Antwort &lt;24h</div>
+                    <div style="font-size:0.65rem;color:#717786;">Direkte Kommunikation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div id="scroll-hint" style="position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:0.5rem; opacity:0.35;">
+        <span style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:#414755; font-family:'Manrope',sans-serif; font-weight:600;">Scroll</span>
+        <div style="width:1px; height:2.25rem; background:#414755; animation: scrollpulse 1.5s ease-in-out infinite;"></div>
+    </div>
+    <style>@keyframes scrollpulse { 0%,100%{opacity:0.3;transform:scaleY(0.7);} 50%{opacity:1;transform:scaleY(1);} }</style>
+</section>
+
+<!-- ═══════════════════ MARQUEE ═══════════════════ -->
+<div style="overflow:hidden; background:#eeeef0; padding:1.1rem 0; border-top:1px solid rgba(193,198,215,0.3); border-bottom:1px solid rgba(193,198,215,0.3);">
+    <div style="display:flex; overflow:hidden;">
+        <div class="mq-track" style="font-family:'Manrope',sans-serif; font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(65,71,85,0.55);">
+            <span>Website Design</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>UX Strategy</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>Brand Identity</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>Motion Design</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>Conversion Optimization</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>E-Commerce</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>SEO &amp; Performance</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>Web Apps</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <!-- duplicate -->
+            <span>Website Design</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>UX Strategy</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>Brand Identity</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>Motion Design</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>Conversion Optimization</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>E-Commerce</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>SEO &amp; Performance</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+            <span>Web Apps</span><span style="color:rgba(76,74,202,0.35);">✦</span>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════ SERVICES ═══════════════════ -->
+<section id="services" style="padding:8rem 1.5rem; max-width:1100px; margin:0 auto;">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; margin-bottom:5rem; gap:2rem;">
+        <div class="reveal" style="max-width:28rem;">
+            <span class="slbl" style="margin-bottom:1rem;">Leistungen</span>
+            <h2 style="font-family:'Manrope',sans-serif; font-weight:900; font-size:clamp(2.25rem,4.5vw,3.5rem); line-height:1.05; letter-spacing:-0.03em;">
+                Was wir für dein<br>Unternehmen tun.
+            </h2>
+        </div>
+        <p class="reveal" style="color:#414755; font-size:0.9375rem; max-width:20rem; line-height:1.75; transition-delay:0.15s;">
+            Von der ersten Idee bis zum fertigen Auftritt — wir decken alles ab, was für einen starken digitalen Auftritt nötig ist.
+        </p>
+    </div>
+
+    <!-- Bento Grid -->
+    <div class="bento-grid" style="display:grid; grid-template-columns:repeat(12,1fr); gap:1.1rem;">
+
+        <!-- Web Design (large) -->
+        <div class="bento glass s-ambient reveal" style="grid-column:span 7; padding:2.75rem; min-height:22rem; transition-delay:0.1s;">
+            <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+                <div>
+                    <div style="width:3.25rem;height:3.25rem;border-radius:1rem;background:rgba(76,74,202,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:2rem;">
+                        <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.4rem;">language</span>
+                    </div>
+                    <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.6rem;margin-bottom:1rem;letter-spacing:-0.02em;">Website, die für dich arbeitet</h3>
+                    <p style="color:#414755;line-height:1.75;max-width:22rem;font-size:0.9375rem;">
+                        Wir entwickeln individuelle Webauftritte, die professionell wirken, klar kommunizieren und Besucher in Kunden verwandeln — von der ersten Idee bis zum fertigen Launch.
+                    </p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:2.25rem;">
+                    <span class="chip">Individuelles Design</span>
+                    <span class="chip">Mobiloptimiert</span>
+                    <span class="chip">DSGVO-konform</span>
+                    <span class="chip">Schnell geladen</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- UX Strategy (primary) -->
+        <div class="bento reveal" style="grid-column:span 5; padding:2.75rem; background:#4c4aca; transition-delay:0.2s;">
+            <div style="width:3.25rem;height:3.25rem;border-radius:1rem;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:2rem;">
+                <span class="material-symbols-outlined" style="color:#fff;font-size:1.4rem;">psychology</span>
+            </div>
+            <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:1rem;color:#fff;letter-spacing:-0.02em;">Struktur, die Besucher führt</h3>
+            <p style="color:rgba(255,255,255,0.7);line-height:1.75;font-size:0.9375rem;">
+                Eine gute Website führt den Besucher intuitiv ans Ziel — ohne dass er nachdenken muss. Wir planen Seitenstruktur und Nutzerführung so, dass Anfragen kein Zufall sind.
+            </p>
+            <div style="margin-top:2.5rem;display:inline-flex;align-items:center;gap:0.4rem;color:rgba(255,255,255,0.8);font-family:'Manrope',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">
+                Mehr erfahren <span class="material-symbols-outlined" style="font-size:0.9rem;">arrow_forward</span>
+            </div>
+        </div>
+
+        <!-- Brand Identity -->
+        <div class="bento reveal" style="grid-column:span 4; padding:2.75rem; background:#f3f3f5; transition-delay:0.25s;">
+            <div style="width:3.25rem;height:3.25rem;border-radius:1rem;background:rgba(76,74,202,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:2rem;">
+                <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.4rem;">auto_awesome</span>
+            </div>
+            <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:0.875rem;letter-spacing:-0.02em;">Einheitlicher Markenauftritt</h3>
+            <p style="color:#414755;line-height:1.75;font-size:0.875rem;">Logo, Farben, Typografie — wenn alles zusammenpasst, wirkt dein Unternehmen sofort seriöser und professioneller.</p>
+        </div>
+
+        <!-- Motion -->
+        <div class="bento reveal" style="grid-column:span 4; padding:2.75rem; background:#1a1c1d; transition-delay:0.3s;">
+            <div style="width:3.25rem;height:3.25rem;border-radius:1rem;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;margin-bottom:2rem;">
+                <span class="material-symbols-outlined" style="color:#fff;font-size:1.4rem;">animation</span>
+            </div>
+            <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:0.875rem;color:#fff;letter-spacing:-0.02em;">Details, die den Unterschied machen</h3>
+            <p style="color:rgba(255,255,255,0.55);line-height:1.75;font-size:0.875rem;">Gezielte Animationen und Interaktionen sorgen dafür, dass deine Website hochwertig wirkt — dezent eingesetzt, nie aufdringlich.</p>
+        </div>
+
+        <!-- Performance -->
+        <div class="bento glass s-ambient reveal" style="grid-column:span 4; padding:2.75rem; transition-delay:0.35s;">
+            <div style="width:3.25rem;height:3.25rem;border-radius:1rem;background:rgba(76,74,202,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:2rem;">
+                <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.4rem;">speed</span>
+            </div>
+            <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.4rem;margin-bottom:0.875rem;letter-spacing:-0.02em;">Gefunden werden. Schnell laden.</h3>
+            <p style="color:#414755;line-height:1.75;font-size:0.875rem;">Eine Website, die niemand findet oder langsam lädt, bringt nichts. Technische Qualität und SEO-Grundlagen sind bei uns immer inklusive.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══════════════════ PROCESS ═══════════════════ -->
+<section id="process" style="padding:8rem 1.5rem;">
+    <div style="max-width:1100px; margin:0 auto;">
+        <div class="reveal" style="text-align:center; margin-bottom:5rem;">
+            <span class="slbl" style="margin-bottom:1rem;">Wie wir arbeiten</span>
+            <h2 style="font-family:'Manrope',sans-serif;font-weight:900;font-size:clamp(2.25rem,4.5vw,3.5rem);letter-spacing:-0.03em;line-height:1.05;">
+                Vom ersten Gespräch bis<br>zum fertigen <span class="text-grad">Auftritt.</span>
+            </h2>
+            <p style="color:#414755;font-size:0.9375rem;max-width:480px;margin:1.5rem auto 0;line-height:1.75;">Strukturiert, klar und ohne Überraschungen — so läuft jedes Projekt bei Vextal ab.</p>
+        </div>
+        <div class="process-grid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:2.5rem;">
+            <div class="reveal" style="transition-delay:0.1s;">
+                <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:4.5rem;letter-spacing:-0.05em;color:rgba(76,74,202,0.15);line-height:1;margin-bottom:1.5rem;">01</div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:0.75rem;">Verstehen</h3>
+                <p style="color:#414755;font-size:0.875rem;line-height:1.75;">Du erzählst uns von deinem Unternehmen und deinen Zielen. Wir hören zu und stellen die richtigen Fragen — bevor wir auch nur eine Zeile entwerfen.</p>
+            </div>
+            <div class="reveal" style="transition-delay:0.2s;">
+                <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:4.5rem;letter-spacing:-0.05em;color:rgba(76,74,202,0.25);line-height:1;margin-bottom:1.5rem;">02</div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:0.75rem;">Konzipieren</h3>
+                <p style="color:#414755;font-size:0.875rem;line-height:1.75;">Seitenstruktur, Nutzerführung und Inhaltslogik werden geplant. Erst wenn die Strategie steht, beginnen wir mit dem Design.</p>
+            </div>
+            <div class="reveal" style="transition-delay:0.3s;">
+                <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:4.5rem;letter-spacing:-0.05em;color:rgba(76,74,202,0.5);line-height:1;margin-bottom:1.5rem;">03</div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:0.75rem;">Gestalten &amp; Entwickeln</h3>
+                <p style="color:#414755;font-size:0.875rem;line-height:1.75;">Deine Website wird individuell designed und technisch sauber umgesetzt — mobiloptimiert, schnell und mit Fokus auf Wirkung.</p>
+            </div>
+            <div class="reveal" style="transition-delay:0.4s;">
+                <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:4.5rem;letter-spacing:-0.05em;color:#4c4aca;line-height:1;margin-bottom:1.5rem;">04</div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.2rem;margin-bottom:0.75rem;">Übergeben &amp; Begleiten</h3>
+                <p style="color:#414755;font-size:0.875rem;line-height:1.75;">Du bekommst deine Website vollständig übergeben — inklusive Einweisung. Wir sind auch danach erreichbar, wenn Fragen entstehen.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════ PORTFOLIO ═══════════════════ -->
+<section id="work" style="padding-top:8rem; background:#1a1c1d;">
+
+    <!-- Section header -->
+    <div style="max-width:1100px; margin:0 auto; padding:0 1.5rem 5rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1.5rem;">
+            <div class="reveal">
+                <span class="slbl" style="color:#6664e4; margin-bottom:1rem;">Konzeptprojekte</span>
+                <h2 style="font-family:'Manrope',sans-serif;font-weight:900;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-0.03em;line-height:1.0;color:#fff;">
+                    Unser Stil.<br>Dein Potenzial.
+                </h2>
+            </div>
+            <p class="reveal" style="color:rgba(255,255,255,0.35);font-size:0.82rem;line-height:1.8;max-width:22rem;transition-delay:0.15s;">
+                Konzeptarbeiten für fiktive Unternehmen — sie zeigen, wie Vextal an reale Branchen und Zielgruppen herangeht.
+            </p>
+        </div>
+    </div>
+
+    <!-- Full-bleed stacked cards -->
+    <div>
+
+        <!-- Project 1: Hartmann Haustechnik -->
+        <div class="port-card-fw reveal" style="position:relative; aspect-ratio:16/7; overflow:hidden;">
+            <div class="pfw-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#0d0d1f 0%,#1a1535 50%,rgba(76,74,202,0.25) 100%);">
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:3rem;">
+                    <div style="width:100%;max-width:44rem;">
+                        <div style="background:rgba(255,255,255,0.03);border-radius:1.5rem;padding:2rem;display:flex;gap:1.5rem;">
+                            <div style="width:10rem;display:flex;flex-direction:column;gap:0.625rem;flex-shrink:0;">
+                                <div style="height:1.5rem;border-radius:0.5rem;background:rgba(255,255,255,0.07);"></div>
+                                <div style="height:1rem;border-radius:0.375rem;background:rgba(76,74,202,0.5);width:70%;"></div>
+                                <div style="height:1rem;border-radius:0.375rem;background:rgba(255,255,255,0.04);"></div>
+                                <div style="height:1rem;border-radius:0.375rem;background:rgba(255,255,255,0.04);width:60%;"></div>
+                                <div style="height:1rem;border-radius:0.375rem;background:rgba(255,255,255,0.04);width:80%;"></div>
+                            </div>
+                            <div style="flex:1;display:flex;flex-direction:column;gap:0.75rem;">
+                                <div style="height:7rem;border-radius:1.25rem;background:rgba(76,74,202,0.22);"></div>
+                                <div style="display:flex;gap:0.75rem;">
+                                    <div style="flex:1;height:4rem;border-radius:1rem;background:rgba(255,255,255,0.04);"></div>
+                                    <div style="flex:1;height:4rem;border-radius:1rem;background:rgba(255,255,255,0.06);"></div>
+                                    <div style="flex:1;height:4rem;border-radius:1rem;background:rgba(76,74,202,0.15);"></div>
+                                </div>
+                                <div style="height:1.5rem;border-radius:0.5rem;background:linear-gradient(90deg,rgba(76,74,202,0.45),rgba(102,100,228,0.25));width:40%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(13,13,31,0.95) 0%, rgba(13,13,31,0.35) 40%, transparent 65%);pointer-events:none;"></div>
+            <div class="pfw-info" style="position:absolute;bottom:0;left:0;right:0;padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:flex-end;">
+                <div>
+                    <p style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:0.6rem;">Handwerk · Mehr Direktanfragen</p>
+                    <h3 style="font-family:'Manrope',sans-serif;font-weight:900;font-size:clamp(1.5rem,3vw,2.75rem);color:#fff;letter-spacing:-0.03em;line-height:1.0;">Hartmann Haustechnik</h3>
+                </div>
+                <div style="display:flex;align-items:center;gap:2rem;">
+                    <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.18);">2026</span>
+                    <div class="pfw-arrow" style="width:3rem;height:3rem;border-radius:50%;border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <span class="material-symbols-outlined" style="color:#fff;font-size:1.1rem;">arrow_outward</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="height:2px;background:rgba(255,255,255,0.05);"></div>
+
+        <!-- Project 2: Luma Aesthetics -->
+        <div class="port-card-fw reveal" style="position:relative; aspect-ratio:16/7; overflow:hidden;">
+            <div class="pfw-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);">
+                <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:3rem;gap:4rem;">
+                    <div style="text-align:center;">
+                        <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:7rem;color:rgba(255,255,255,0.05);letter-spacing:-0.04em;line-height:1;margin-bottom:2rem;">ÉLUME</div>
+                        <div style="background:rgba(255,255,255,0.06);border-radius:1.5rem;padding:1.5rem 2.5rem;display:inline-block;">
+                            <div style="display:flex;gap:0.875rem;justify-content:center;margin-bottom:1.25rem;">
+                                <div style="width:3.25rem;height:3.25rem;border-radius:50%;background:rgba(255,255,255,0.08);"></div>
+                                <div style="width:3.25rem;height:3.25rem;border-radius:50%;background:rgba(255,255,255,0.14);"></div>
+                                <div style="width:3.25rem;height:3.25rem;border-radius:50%;background:rgba(255,255,255,0.05);"></div>
+                            </div>
+                            <div style="height:0.5rem;border-radius:0.375rem;background:rgba(255,255,255,0.12);margin-bottom:0.5rem;width:14rem;"></div>
+                            <div style="height:0.5rem;border-radius:0.375rem;background:rgba(255,255,255,0.06);width:9rem;margin:0 auto;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(15,32,39,0.95) 0%, rgba(15,32,39,0.3) 40%, transparent 65%);pointer-events:none;"></div>
+            <div class="pfw-info" style="position:absolute;bottom:0;left:0;right:0;padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:flex-end;">
+                <div>
+                    <p style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:0.6rem;">Kosmetikstudio · Online-Buchungen</p>
+                    <h3 style="font-family:'Manrope',sans-serif;font-weight:900;font-size:clamp(1.5rem,3vw,2.75rem);color:#fff;letter-spacing:-0.03em;line-height:1.0;">Luma Aesthetics</h3>
+                </div>
+                <div style="display:flex;align-items:center;gap:2rem;">
+                    <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.18);">2026</span>
+                    <div class="pfw-arrow" style="width:3rem;height:3rem;border-radius:50%;border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <span class="material-symbols-outlined" style="color:#fff;font-size:1.1rem;">arrow_outward</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="height:2px;background:rgba(255,255,255,0.05);"></div>
+
+        <!-- Project 3: Kontor Legal -->
+        <div class="port-card-fw reveal" style="position:relative; aspect-ratio:16/7; overflow:hidden;">
+            <div class="pfw-bg" style="position:absolute;inset:0;background:linear-gradient(135deg,#1a0533,#2d1b69,#11052c);">
+                <div style="position:absolute;inset:0;display:flex;align-items:center;padding:3rem;gap:4rem;">
+                    <div style="flex:1;">
+                        <div style="font-family:'Manrope',sans-serif;font-weight:900;font-size:5.5rem;color:rgba(255,255,255,0.06);letter-spacing:-0.05em;line-height:1;margin-bottom:1.5rem;">NEXUS<br>CAPITAL</div>
+                        <div style="display:flex;flex-direction:column;gap:0.5rem;max-width:18rem;">
+                            <div style="height:0.5rem;border-radius:0.375rem;background:rgba(255,255,255,0.08);"></div>
+                            <div style="height:0.5rem;border-radius:0.375rem;background:rgba(255,255,255,0.06);width:80%;"></div>
+                            <div style="height:0.5rem;border-radius:0.375rem;background:rgba(76,74,202,0.4);width:55%;"></div>
+                        </div>
+                        <div style="margin-top:1.5rem;width:9rem;height:3rem;border-radius:9999px;background:rgba(76,74,202,0.4);"></div>
+                    </div>
+                    <div style="width:26rem;background:rgba(255,255,255,0.04);border-radius:1.5rem;padding:1.75rem;flex-shrink:0;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+                            <div style="height:0.75rem;border-radius:0.375rem;background:rgba(255,255,255,0.15);width:8rem;"></div>
+                            <div style="height:1.5rem;border-radius:0.5rem;background:rgba(76,74,202,0.5);width:4.5rem;"></div>
+                        </div>
+                        <div style="height:9rem;border-radius:1rem;background:rgba(76,74,202,0.1);display:flex;align-items:flex-end;padding:1rem;gap:0.5rem;">
+                            <div style="flex:1;background:rgba(76,74,202,0.5);border-radius:0.25rem;height:40%;"></div>
+                            <div style="flex:1;background:rgba(76,74,202,0.6);border-radius:0.25rem;height:60%;"></div>
+                            <div style="flex:1;background:rgba(76,74,202,0.75);border-radius:0.25rem;height:80%;"></div>
+                            <div style="flex:1;background:#4c4aca;border-radius:0.25rem;height:100%;"></div>
+                            <div style="flex:1;background:rgba(76,74,202,0.7);border-radius:0.25rem;height:70%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(26,5,51,0.95) 0%, rgba(26,5,51,0.3) 40%, transparent 65%);pointer-events:none;"></div>
+            <div class="pfw-info" style="position:absolute;bottom:0;left:0;right:0;padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:flex-end;">
+                <div>
+                    <p style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:0.6rem;">Rechtsanwaltskanzlei · Positionierung &amp; Vertrauen</p>
+                    <h3 style="font-family:'Manrope',sans-serif;font-weight:900;font-size:clamp(1.5rem,3vw,2.75rem);color:#fff;letter-spacing:-0.03em;line-height:1.0;">Kontor Legal</h3>
+                </div>
+                <div style="display:flex;align-items:center;gap:2rem;">
+                    <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.18);">2026</span>
+                    <div class="pfw-arrow" style="width:3rem;height:3rem;border-radius:50%;border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <span class="material-symbols-outlined" style="color:#fff;font-size:1.1rem;">arrow_outward</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div style="height:5rem;"></div>
+</section>
+
+<!-- ═══════════════════ WARUM VEXTAL ═══════════════════ -->
+<section style="padding:7rem 1.5rem; background:#f9f9fb;">
+    <div style="max-width:1100px; margin:0 auto;">
+        <div style="text-align:center; margin-bottom:4.5rem;" class="reveal">
+            <span class="slbl" style="margin-bottom:1rem;">Warum Vextal</span>
+            <h2 style="font-family:'Manrope',sans-serif;font-weight:900;font-size:clamp(2.25rem,4.5vw,3.5rem);letter-spacing:-0.03em;line-height:1.05;">
+                Wir sind keine<br>Baukastenlösung.
+            </h2>
+            <p style="color:#414755;font-size:0.9375rem;max-width:520px;margin:1.5rem auto 0;line-height:1.75;">
+                Die meisten Websites entstehen aus Templates und zu wenig Strategie. Bei Vextal beginnt jedes Projekt mit dem Verständnis deines Unternehmens — und endet mit einem Auftritt, der wirklich zu dir passt.
+            </p>
+        </div>
+
+        <div class="warum-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem;">
+            <div class="bento glass s-ambient reveal" style="padding:2.25rem; transition-delay:0.1s;">
+                <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(76,74,202,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+                    <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.3rem;">target</span>
+                </div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.75rem;">Strategie vor Design</h3>
+                <p style="color:#414755;font-size:0.875rem;line-height:1.75;">Wir fragen zuerst: Was soll diese Website für dein Unternehmen leisten? Erst dann beginnt die Gestaltung.</p>
+            </div>
+            <div class="bento glass s-ambient reveal" style="padding:2.25rem; transition-delay:0.15s;">
+                <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(76,74,202,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+                    <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.3rem;">draw</span>
+                </div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.75rem;">Kein Template, nie</h3>
+                <p style="color:#414755;font-size:0.875rem;line-height:1.75;">Jede Website wird individuell konzipiert und entwickelt. Du bekommst kein fertiges Theme mit deinem Logo drauf.</p>
+            </div>
+            <div class="bento glass s-ambient reveal" style="padding:2.25rem; transition-delay:0.2s;">
+                <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(76,74,202,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+                    <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.3rem;">chat</span>
+                </div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.75rem;">Klare Kommunikation</h3>
+                <p style="color:#414755;font-size:0.875rem;line-height:1.75;">Du arbeitest direkt mit der Person, die deine Website baut. Keine langen Funkstillen, keine vagen Antworten.</p>
+            </div>
+            <div class="bento glass s-ambient reveal" style="padding:2.25rem; transition-delay:0.25s;">
+                <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(76,74,202,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+                    <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.3rem;">speed</span>
+                </div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.75rem;">Technik, die hält</h3>
+                <p style="color:#414755;font-size:0.875rem;line-height:1.75;">Schnelle Ladezeiten, sauberer Code, mobiloptimiert, DSGVO-konform — technische Qualität ist bei uns kein Aufpreis.</p>
+            </div>
+            <div class="bento glass s-ambient reveal" style="padding:2.25rem; transition-delay:0.3s;">
+                <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(76,74,202,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+                    <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.3rem;">lock_open</span>
+                </div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.75rem;">Vollständige Übergabe</h3>
+                <p style="color:#414755;font-size:0.875rem;line-height:1.75;">Du bekommst deine Website vollständig. Kein proprietäres System, keine Abhängigkeit von uns für jede Änderung.</p>
+            </div>
+            <div class="bento reveal" style="padding:2.25rem; background:#4c4aca; transition-delay:0.35s;">
+                <div style="width:3rem;height:3rem;border-radius:1rem;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:1.5rem;">
+                    <span class="material-symbols-outlined" style="color:#fff;font-size:1.3rem;">handshake</span>
+                </div>
+                <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:0.75rem;color:#fff;">Erstgespräch kostenlos</h3>
+                <p style="color:rgba(255,255,255,0.75);font-size:0.875rem;line-height:1.75;">Kein Angebot, kein Druck. Erst reden, dann entscheiden — ob und wie wir helfen können.</p>
+                <a href="#contact" style="display:inline-flex;align-items:center;gap:0.4rem;margin-top:1.5rem;color:#fff;font-family:'Manrope',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;">
+                    Jetzt anfragen <span class="material-symbols-outlined" style="font-size:0.9rem;">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════ CTA DARK ═══════════════════ -->
+<section id="cta-section" style="position:relative; padding:10rem 1.5rem; background:#1a1c1d; overflow:hidden; text-align:center;">
+
+    <!-- Globe canvas — hidden on mobile/touch to avoid GPU lag -->
+    <canvas id="cta-globe" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:380px;height:380px;opacity:0;pointer-events:none;z-index:2;transition:opacity 2s ease;"></canvas>
+
+    <div style="position:relative; z-index:10; max-width:800px; margin:0 auto;">
+        <span class="slbl reveal" style="color:#6664e4; margin-bottom:1.5rem;">Der nächste Schritt</span>
+        <h2 class="reveal" style="font-family:'Manrope',sans-serif;font-weight:900;font-size:clamp(3rem,8vw,7rem);letter-spacing:0.02em;line-height:0.92;color:#fff;margin-bottom:3rem;transition-delay:0.1s;">
+            Deine<br>Website<br>wartet auf <span class="text-grad">dich.</span>
+        </h2>
+        <div class="reveal" style="transition-delay:0.2s;">
+            <a href="#contact" id="mag-cta" class="mag-btn" style="display:inline-flex;align-items:center;gap:0.75rem;background:linear-gradient(135deg,#4c4aca,#6664e4);color:#fff;padding:1.375rem 3.5rem;border-radius:9999px;font-family:'Manrope',sans-serif;font-size:0.875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;box-shadow:0 30px 80px -15px rgba(76,74,202,0.45);">
+                Kostenloses Erstgespräch
+                <span class="material-symbols-outlined" style="font-size:1.1rem;">arrow_forward</span>
+            </a>
+        </div>
+        <p class="reveal" style="margin-top:1.75rem;color:rgba(255,255,255,0.25);font-size:0.8rem;transition-delay:0.3s;">Kein Commitment nötig. Kostenlose Erstberatung.</p>
+    </div>
+</section>
+
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<section style="padding:8rem 1.5rem; background:#f9f9fb;">
+    <div style="max-width:760px; margin:0 auto;">
+        <div class="reveal" style="text-align:center; margin-bottom:4.5rem;">
+            <span class="slbl" style="margin-bottom:1rem;">FAQ</span>
+            <h2 style="font-family:'Manrope',sans-serif;font-weight:900;font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.03em;line-height:1.05;">Häufige Fragen.</h2>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+
+            <div class="faq-item reveal" style="transition-delay:0.05s;">
+                <button class="faq-q">Was kostet eine Website bei Vextal?<span class="material-symbols-outlined faq-icon">expand_more</span></button>
+                <div class="faq-body"><div class="faq-body-inner">Das hängt vom Umfang ab und lässt sich pauschal nicht beantworten. Im ersten Gespräch schauen wir gemeinsam, was dein Projekt braucht — und du bekommst eine ehrliche Einschätzung, kostenlos und ohne Druck.</div></div>
+            </div>
+
+            <div class="faq-item reveal" style="transition-delay:0.1s;">
+                <button class="faq-q">Wie lange dauert ein Projekt?<span class="material-symbols-outlined faq-icon">expand_more</span></button>
+                <div class="faq-body"><div class="faq-body-inner">Eine Standard-Website ist bei uns in der Regel in 1 bis 2 Wochen fertig. Voraussetzung: Inhalte und Feedback kommen zeitnah. Wir halten dich während des gesamten Prozesses auf dem Laufenden.</div></div>
+            </div>
+
+            <div class="faq-item reveal" style="transition-delay:0.15s;">
+                <button class="faq-q">Ich habe noch kein Logo oder Branding. Ist das ein Problem?<span class="material-symbols-outlined faq-icon">expand_more</span></button>
+                <div class="faq-body"><div class="faq-body-inner">Kein Problem. Wir können Brand Identity — Logo, Farben, Typografie — als Teil des Projekts entwickeln. Viele unserer Kunden starten mit einer Idee, aber noch ohne fertiges Branding.</div></div>
+            </div>
+
+            <div class="faq-item reveal" style="transition-delay:0.2s;">
+                <button class="faq-q">Kann ich meine Website später selbst bearbeiten?<span class="material-symbols-outlined faq-icon">expand_more</span></button>
+                <div class="faq-body"><div class="faq-body-inner">Ja. Je nach Anforderung bauen wir mit einem CMS, das du einfach selbst bedienen kannst — ohne Programmierkenntnisse. Du bekommst eine Einweisung und bist danach unabhängig.</div></div>
+            </div>
+
+            <div class="faq-item reveal" style="transition-delay:0.25s;">
+                <button class="faq-q">Arbeitet ihr auch mit lokalen Unternehmen zusammen?<span class="material-symbols-outlined faq-icon">expand_more</span></button>
+                <div class="faq-body"><div class="faq-body-inner">Absolut. Lokale Unternehmen sind ein Schwerpunkt von Vextal. Ob Handwerksbetrieb, Arztpraxis, Kanzlei oder Einzelhändler — wir kennen die Anforderungen und bauen Websites, die lokal überzeugen.</div></div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<section id="contact" style="padding:8rem 1.5rem; background:#f9f9fb;">
+    <div class="contact-grid" style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:2fr 3fr; gap:4rem; align-items:start;">
+
+        <!-- Left: Info -->
+        <div class="reveal" style="position:sticky; top:8rem;">
+            <span class="slbl" style="margin-bottom:1.25rem;">Kontakt</span>
+            <h2 style="font-family:'Manrope',sans-serif;font-weight:900;font-size:clamp(2rem,3.5vw,2.75rem);letter-spacing:-0.03em;line-height:1.05;margin-bottom:1.25rem;">
+                Lass uns<br>sprechen.
+            </h2>
+            <p style="color:#414755;line-height:1.8;font-size:0.9rem;margin-bottom:2.5rem;">
+                Schreib uns — ob konkretes Projekt, grobe Idee oder einfach eine Frage. Wir antworten ehrlich, direkt und ohne Verkaufsdruck.
+            </p>
+
+            <!-- Contact info -->
+            <div style="display:flex;flex-direction:column;gap:0.875rem;margin-bottom:2.5rem;">
+                <a href="mailto:info@vextal.de" style="display:flex;align-items:center;gap:0.875rem;text-decoration:none;padding:1rem;background:#fff;border-radius:1rem;transition:box-shadow 0.2s ease;" onmouseover="this.style.boxShadow='0 8px 24px -8px rgba(26,28,29,0.1)'" onmouseout="this.style.boxShadow='none'">
+                    <div style="width:2.5rem;height:2.5rem;border-radius:0.75rem;background:rgba(76,74,202,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.1rem;">mail</span>
+                    </div>
+                    <div>
+                        <p style="font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#717786;margin-bottom:0.15rem;">E-Mail</p>
+                        <p style="font-family:'Manrope',sans-serif;font-weight:700;font-size:0.875rem;color:#1a1c1d;">info@vextal.de</p>
+                    </div>
+                </a>
+                <div style="display:flex;align-items:center;gap:0.875rem;padding:1rem;background:#fff;border-radius:1rem;">
+                    <div style="width:2.5rem;height:2.5rem;border-radius:0.75rem;background:rgba(76,74,202,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                        <span class="material-symbols-outlined" style="color:#4c4aca;font-size:1.1rem;">schedule</span>
+                    </div>
+                    <div>
+                        <p style="font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#717786;margin-bottom:0.15rem;">Antwortzeit</p>
+                        <p style="font-family:'Manrope',sans-serif;font-weight:700;font-size:0.875rem;color:#1a1c1d;">Innerhalb von 24 Stunden</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What happens next -->
+            <div style="border-left:2px solid rgba(76,74,202,0.2);padding-left:1.25rem;">
+                <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#717786;margin-bottom:0.875rem;">Was passiert als nächstes?</p>
+                <div style="display:flex;flex-direction:column;gap:0.625rem;">
+                    <p style="font-size:0.82rem;color:#414755;line-height:1.6;"><span style="font-family:'Manrope',sans-serif;font-weight:700;color:#1a1c1d;">① </span>Wir lesen deine Nachricht sorgfältig.</p>
+                    <p style="font-size:0.82rem;color:#414755;line-height:1.6;"><span style="font-family:'Manrope',sans-serif;font-weight:700;color:#1a1c1d;">② </span>Wir melden uns mit konkreten Fragen oder einem ersten Vorschlag.</p>
+                    <p style="font-size:0.82rem;color:#414755;line-height:1.6;"><span style="font-family:'Manrope',sans-serif;font-weight:700;color:#1a1c1d;">③ </span>Gemeinsam entscheiden wir, ob und wie wir zusammenarbeiten.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="reveal" style="transition-delay:0.15s;">
+            <div class="glass s-ambient" style="border-radius:2rem; padding:2.5rem;">
+                <p style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-0.02em;margin-bottom:0.375rem;">Projekt anfragen</p>
+                <p style="color:#717786;font-size:0.82rem;margin-bottom:2rem;line-height:1.6;">Alle Felder helfen uns, schneller und gezielter zu antworten.</p>
+
+                <div id="form-success">
+                    <div class="success-icon">
+                        <span class="material-symbols-outlined" style="color:#4c4aca;font-size:2rem;">check</span>
+                    </div>
+                    <h3 style="font-family:'Manrope',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-0.02em;">Nachricht gesendet!</h3>
+                    <p style="color:#717786;font-size:0.9rem;line-height:1.7;">Wir melden uns in der Regel innerhalb von 24 Stunden bei dir.</p>
+                </div>
+                <form id="contact-form" style="display:flex;flex-direction:column;gap:0.625rem;" onsubmit="return false;">
+                    <!-- Row 1: Name + Email -->
+                    <div class="form-row-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0.625rem;">
+                        <div class="fl">
+                            <input type="text" id="f-name" placeholder=" " autocomplete="name">
+                            <label for="f-name">Dein Name</label>
+                        </div>
+                        <div class="fl">
+                            <input type="email" id="f-email" placeholder=" " autocomplete="email">
+                            <label for="f-email">E-Mail Adresse</label>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Unternehmen + Budget -->
+                    <div class="form-row-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:0.625rem;">
+                        <div class="fl">
+                            <input type="text" id="f-co" placeholder=" " autocomplete="organization">
+                            <label for="f-co">Unternehmen</label>
+                        </div>
+                        <div class="fl">
+                            <input type="text" id="f-budget" placeholder=" ">
+                            <label for="f-budget">Budget (ca.)</label>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Nachricht -->
+                    <div class="fl">
+                        <textarea id="f-msg" placeholder=" " rows="5" style="padding-top:1.75rem;"></textarea>
+                        <label for="f-msg">Beschreibe dein Projekt kurz</label>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="mag-btn" style="width:100%;background:linear-gradient(135deg,#4c4aca,#6664e4);color:#fff;padding:1.1rem 1.5rem;border-radius:9999px;font-family:'Manrope',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;border:none;cursor:none;margin-top:0.5rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;box-shadow:0 16px 40px -10px rgba(76,74,202,0.35);transition:opacity 0.2s ease;" onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+                        Nachricht senden
+                        <span class="material-symbols-outlined" style="font-size:1rem;">arrow_forward</span>
+                    </button>
+
+                    <!-- Inline trust -->
+                    <p style="text-align:center;font-size:0.75rem;color:#b0b4c0;margin-top:0.25rem;">
+                        Kostenlos &amp; unverbindlich · Antwort in &lt;24h
+                    </p>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer style="background:#1a1c1d; color:#fff; padding:4.5rem 1.5rem 2.5rem;">
+    <div style="max-width:1100px; margin:0 auto;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:3rem; margin-bottom:4rem;">
+            <div style="max-width:16rem;">
+                <div style="margin-bottom:1rem;"><img src="assets/images/VEXTAL_LOGO-removebg-preview.png" alt="Vextal" style="height:36px;width:auto;display:block;filter:brightness(0) invert(1);"></div>
+                <p style="color:rgba(255,255,255,0.35);font-size:0.875rem;line-height:1.75;">Designing the digital future. Eine Premium-Website nach der anderen.</p>
+            </div>
+            <div style="display:flex; gap:5rem; flex-wrap:wrap;">
+                <div>
+                    <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:1.25rem;">Services</p>
+                    <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                        <a href="#services" style="font-size:0.875rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Web Design</a>
+                        <a href="#services" style="font-size:0.875rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">UX Strategy</a>
+                        <a href="#services" style="font-size:0.875rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Brand Identity</a>
+                    </div>
+                </div>
+                <div>
+                    <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:1.25rem;">Studio</p>
+                    <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                        <a href="#work" style="font-size:0.875rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Unsere Arbeit</a>
+                        <a href="#process" style="font-size:0.875rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Prozess</a>
+                        <a href="#contact" style="font-size:0.875rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Kontakt</a>
+                    </div>
+                </div>
+                <div>
+                    <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:1.25rem;">Social</p>
+                    <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                        <a href="#" style="font-size:0.875rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Instagram</a>
+                        <a href="#" style="font-size:0.875rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">LinkedIn</a>
+                        <a href="#" style="font-size:0.875rem;color:rgba(255,255,255,0.55);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">Dribbble</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-top:2rem;border-top:1px solid rgba(255,255,255,0.08);gap:1rem;">
+            <p style="font-size:0.8rem;color:rgba(255,255,255,0.25);">© 2026 Vextal Studio. Alle Rechte vorbehalten.</p>
+            <div style="display:flex;gap:2rem;">
+                <a href="datenschutz.html" style="font-size:0.8rem;color:rgba(255,255,255,0.25);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.6)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Datenschutz</a>
+                <a href="impressum.html" style="font-size:0.8rem;color:rgba(255,255,255,0.25);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='rgba(255,255,255,0.6)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Impressum</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ── Prevent flash ──
+    document.body.style.overflow = 'hidden';
+
+    // ── Preloader ──
+    const plBar = document.getElementById('pl-bar');
+    const plText = document.getElementById('pl-text');
+    const preloader = document.getElementById('preloader');
+
+    // Animate loading bar
+    gsap.to(plBar, { width: '100%', duration: 1.1, ease: 'power2.inOut', delay: 0.2 });
+    gsap.fromTo(plText, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'expo.out', delay: 0.1 });
+
+    gsap.to(preloader, {
+        opacity: 0, duration: 0.55, delay: 1.5, ease: 'power2.inOut',
+        onComplete: () => {
+            preloader.style.display = 'none';
+            document.body.style.overflow = '';
+            startHero();
+        }
+    });
+
+    // ── Hero entrance ──
+    function startHero() {
+        // Words
+        gsap.to('.hero-word', {
+            y: '0%', duration: 1.1, stagger: 0.14,
+            ease: 'expo.out', delay: 0.05
+        });
+        gsap.delayedCall(1.6, () => {
+            const wrap = document.getElementById('gewinnen-wrap');
+            if (wrap) { wrap.style.overflow = 'visible'; wrap.style.marginBottom = '0'; }
+        });
+        // Sub & CTAs
+        gsap.to('#hero-sub', { opacity: 1, y: 0, duration: 0.9, delay: 0.55, ease: 'power3.out' });
+        gsap.to('#hero-ctas', { opacity: 1, y: 0, duration: 0.9, delay: 0.75, ease: 'power3.out' });
+        // Mockup
+        gsap.fromTo('#hero-mockup',
+            { opacity: 0, y: 60 },
+            { opacity: 1, y: 0, duration: 1.2, delay: 1.0, ease: 'expo.out' }
+        );
+        // Floating cards (show on md+)
+        if (window.innerWidth >= 900) {
+            document.getElementById('fc1').style.display = 'block';
+            document.getElementById('fc2').style.display = 'block';
+            gsap.from('#fc1', { x: -30, opacity: 0, duration: 0.9, delay: 1.6, ease: 'expo.out' });
+            gsap.from('#fc2', { x: 30, opacity: 0, duration: 0.9, delay: 1.8, ease: 'expo.out' });
+        }
+        // Badge
+        gsap.from('#hero-badge', { y: 12, opacity: 0, duration: 0.7, ease: 'power3.out' });
+
+        initScrollAnimations();
+    }
+
+    // ── Scroll Animations ──
+    function initScrollAnimations() {
+        // Reveal on scroll
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // Counters
+        const cntIo = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                const el = e.target;
+                const target = +el.dataset.target;
+                const dur = 1800;
+                const t0 = performance.now();
+                const tick = now => {
+                    const p = Math.min((now - t0) / dur, 1);
+                    const v = 1 - Math.pow(1 - p, 4);
+                    el.textContent = Math.round(v * target);
+                    if (p < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+                cntIo.unobserve(el);
+            });
+        }, { threshold: 0.6 });
+        document.querySelectorAll('.counter').forEach(el => cntIo.observe(el));
+
+        // Single RAF-throttled scroll handler — replaces 3 separate listeners
+        const bar = document.getElementById('scroll-bar');
+        const scrollHintEl = document.getElementById('scroll-hint');
+        let rafPending = false;
+        window.addEventListener('scroll', () => {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+                const y   = window.scrollY;
+                const max = document.body.scrollHeight - document.documentElement.clientHeight;
+                bar.style.width = (max > 0 ? Math.min(y / max * 100, 100) : 0) + '%';
+                if (y > 80) scrollHintEl.style.opacity = '0';
+                rafPending = false;
+            });
+        }, { passive: true });
+    }
+
+    // ── Custom Cursor ──
+    const dot = document.getElementById('cur-dot');
+    const ring = document.getElementById('cur-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+        mx = e.clientX; my = e.clientY;
+        dot.style.left = mx + 'px';
+        dot.style.top  = my + 'px';
+    });
+    (function loop() {
+        rx += (mx - rx) * 0.11;
+        ry += (my - ry) * 0.11;
+        ring.style.left = rx + 'px';
+        ring.style.top  = ry + 'px';
+        requestAnimationFrame(loop);
+    })();
+
+    document.addEventListener('mouseover', e => {
+        if (e.target.closest('a, button, .bento, .port-card, .chip, .mag-btn')) {
+            ring.classList.add('hovering');
+            dot.classList.add('hovering');
+        }
+    });
+    document.addEventListener('mouseout', e => {
+        if (e.target.closest('a, button, .bento, .port-card, .chip, .mag-btn')) {
+            ring.classList.remove('hovering');
+            dot.classList.remove('hovering');
+        }
+    });
+    document.addEventListener('mousedown', () => { dot.style.transform = 'translate(-50%,-50%) scale(0.65)'; });
+    document.addEventListener('mouseup',   () => { dot.style.transform = 'translate(-50%,-50%) scale(1)'; });
+    document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
+    document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.style.opacity = '1'; });
+
+    // ── Portfolio custom cursor ──
+    const portCursor = document.getElementById('port-cursor');
+    let pcx = 0, pcy = 0, pcrx = 0, pcry = 0;
+    document.addEventListener('mousemove', e => { pcx = e.clientX; pcy = e.clientY; });
+    (function pcLoop() {
+        pcrx += (pcx - pcrx) * 0.12;
+        pcry += (pcy - pcry) * 0.12;
+        portCursor.style.left = pcrx + 'px';
+        portCursor.style.top  = pcry + 'px';
+        requestAnimationFrame(pcLoop);
+    })();
+    document.querySelectorAll('.port-card-fw').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            portCursor.classList.add('visible');
+            dot.style.opacity = '0';
+            ring.style.opacity = '0';
+        });
+        card.addEventListener('mouseleave', () => {
+            portCursor.classList.remove('visible');
+            dot.style.opacity = '1';
+            ring.style.opacity = '1';
+        });
+    });
+
+    // ── gewinnen gradient shift ──
+    gsap.delayedCall(1.3, () => {
+        const el = document.getElementById('gewinnen-text');
+        if (!el) return;
+        let t = Math.PI;
+        (function shiftGrad() {
+            t += 0.007;
+            const p = (Math.sin(t) + 1) / 2;
+            const c1 = `hsl(${243 + p * 30}, 60%, 55%)`;
+            const c2 = `hsl(${270 + p * 20}, 70%, 72%)`;
+            el.style.backgroundImage = `linear-gradient(135deg, ${c1}, ${c2})`;
+            requestAnimationFrame(shiftGrad);
+        })();
+    });
+
+    // ── Page Transitions ──
+    const overlay = document.getElementById('page-overlay');
+    document.querySelectorAll('a[href$=".html"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const href = a.getAttribute('href');
+            if (href && !href.startsWith('http')) {
+                e.preventDefault();
+                overlay.style.opacity = '1';
+                overlay.style.pointerEvents = 'all';
+                setTimeout(() => { window.location.href = href; }, 420);
+            }
+        });
+    });
+    window.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => { overlay.style.opacity = '0'; });
+    });
+    window.addEventListener('pageshow', () => {
+        overlay.style.opacity = '0';
+        overlay.style.pointerEvents = 'none';
+    });
+
+    // ── Magnetic Buttons ──
+    document.querySelectorAll('.mag-btn').forEach(btn => {
+        btn.addEventListener('mousemove', e => {
+            const r = btn.getBoundingClientRect();
+            const x = (e.clientX - r.left - r.width  / 2) * 0.22;
+            const y = (e.clientY - r.top  - r.height / 2) * 0.22;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+            btn.style.transition = 'transform 0.05s ease';
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate(0,0)';
+            btn.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+        });
+    });
+
+    // ── Smooth anchor scroll ──
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+    });
+
+    // Bento tilt removed — CSS :hover translateY handles lift effect
+
+    // ── Active nav on scroll ──
+    const navSections = ['services','work','process','contact']
+    const navLinks    = document.querySelectorAll('.nav-links a[data-nav]')
+    const secIo = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            const link = document.querySelector(`.nav-links a[data-nav="${e.target.id}"]`)
+            if (link) link.classList.toggle('nav-active', e.isIntersecting)
+        })
+    }, { threshold: 0.35 })
+    navSections.forEach(id => {
+        const el = document.getElementById(id)
+        if (el) secIo.observe(el)
+    })
+
+    // ── Hamburger / Mobile Menu ──
+    const burger     = document.getElementById('nav-burger')
+    const mobileMenu = document.getElementById('mobile-menu')
+    function toggleMenu(open) {
+        burger.classList.toggle('open', open)
+        mobileMenu.classList.toggle('open', open)
+        burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen')
+        document.body.style.overflow = open ? 'hidden' : ''
+    }
+    burger.addEventListener('click', () => toggleMenu(!mobileMenu.classList.contains('open')))
+    document.querySelectorAll('.mob-link').forEach(a => {
+        a.addEventListener('click', () => toggleMenu(false))
+    })
+
+    // ── FAQ Accordion ──
+    document.querySelectorAll('.faq-q').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const item = btn.parentElement
+            const isOpen = item.classList.contains('open')
+            document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'))
+            if (!isOpen) item.classList.add('open')
+        })
+    })
+
+    // ── Scroll to top button + progress ring ──
+    const fabTop = document.getElementById('fab-top');
+    const fabCircle = document.getElementById('fab-progress-circle');
+    window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        fabTop.classList.toggle('visible', y > 500);
+        const pct = Math.min(1, y / (document.body.scrollHeight - document.documentElement.clientHeight));
+        if (fabCircle) fabCircle.style.strokeDashoffset = 100 - pct * 100;
+    }, { passive: true });
+
+    // ── Cursor Trail ──
+    const trailCount = 8;
+    const trails = Array.from({ length: trailCount }, (_, i) => {
+        const el = document.createElement('div');
+        el.className = 'cur-trail';
+        el.style.opacity = (1 - i / trailCount) * 0.5;
+        el.style.width = el.style.height = (6 - i * 0.5) + 'px';
+        document.body.appendChild(el);
+        return el;
+    });
+    const trailPositions = Array.from({ length: trailCount }, () => ({ x: 0, y: 0 }));
+    let trailMx = 0, trailMy = 0;
+    document.addEventListener('mousemove', e => { trailMx = e.clientX; trailMy = e.clientY; });
+    (function trailLoop() {
+        trailPositions[0].x += (trailMx - trailPositions[0].x) * 0.35;
+        trailPositions[0].y += (trailMy - trailPositions[0].y) * 0.35;
+        for (let i = 1; i < trailCount; i++) {
+            trailPositions[i].x += (trailPositions[i-1].x - trailPositions[i].x) * 0.35;
+            trailPositions[i].y += (trailPositions[i-1].y - trailPositions[i].y) * 0.35;
+            trails[i].style.left = trailPositions[i].x + 'px';
+            trails[i].style.top  = trailPositions[i].y + 'px';
+        }
+        trails[0].style.left = trailPositions[0].x + 'px';
+        trails[0].style.top  = trailPositions[0].y + 'px';
+        requestAnimationFrame(trailLoop);
+    })();
+
+    // ── Form success animation ──
+    const contactForm = document.getElementById('contact-form');
+    const formSuccess = document.getElementById('form-success');
+    if (contactForm) {
+        contactForm.querySelector('button[type="submit"]').addEventListener('click', () => {
+            const name = contactForm.querySelector('#f-name').value.trim();
+            const email = contactForm.querySelector('#f-email').value.trim();
+            const msg = contactForm.querySelector('#f-msg').value.trim();
+            if (!name || !email || !msg) return;
+            contactForm.style.opacity = '0';
+            contactForm.style.transform = 'translateY(10px)';
+            contactForm.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            setTimeout(() => {
+                contactForm.style.display = 'none';
+                formSuccess.style.display = 'flex';
+            }, 400);
+        });
+    }
+
+    // ── Bento 3D Tilt ──
+    document.querySelectorAll('.bento').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width  - 0.5;
+            const y = (e.clientY - r.top)  / r.height - 0.5;
+            card.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+            card.style.transition = 'transform 0.08s ease';
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(600px) rotateY(0deg) rotateX(0deg) translateY(0)';
+            card.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+        });
+    });
+
+    // ── Hero headline scroll fade ──
+    const heroH1 = document.querySelector('.hero-h1');
+    const heroSection = document.getElementById('hero');
+    if (heroH1 && heroSection) {
+        ScrollTrigger.create({
+            trigger: heroSection,
+            start: 'top top',
+            end: 'bottom top',
+            onUpdate: self => {
+                heroH1.style.opacity = 1 - self.progress * 1.5;
+                heroH1.style.transform = `translateY(${-self.progress * 40}px)`;
+            }
+        });
+    }
+
+    // ── GDPR Banner ──
+    const gdprBanner = document.getElementById('gdpr-banner')
+    if (localStorage.getItem('gdpr_ok')) {
+        gdprBanner.classList.add('hidden')
+    }
+    document.getElementById('gdpr-accept').addEventListener('click', () => {
+        localStorage.setItem('gdpr_ok', '1')
+        gdprBanner.classList.add('hidden')
+    })
+</script>
+
+<!-- ═══ COBE GLOBE (module, lazy-loaded) ═══ -->
+<script type="module">
+import createGlobe from 'https://esm.sh/cobe@0.6.3'
+
+const canvas = document.getElementById('cta-globe')
+const section = document.getElementById('cta-section')
+if (!canvas || !section) throw new Error()
+
+const isMobile = window.innerWidth < 768
+const globeSize = isMobile ? 280 : 380
+canvas.style.width = globeSize + 'px'
+canvas.style.height = globeSize + 'px'
+
+let globe = null
+let phi = 0
+let destroyTimer = null
+
+function initGlobe() {
+    if (globe) return
+    phi = phi || 0
+    globe = createGlobe(canvas, {
+        devicePixelRatio: 1,
+        width: globeSize, height: globeSize,
+        phi: 0, theta: 0.28,
+        dark: 1, diffuse: 1.8,
+        mapSamples: 1500,          // further reduced — biggest GPU win
+        mapBrightness: 4.5,
+        baseColor:   [0.1, 0.11, 0.11],
+        markerColor: [0.38, 0.36, 0.88],
+        glowColor:   [0.28, 0.27, 0.78],
+        markers: [
+            { location: [52.52,  13.405], size: 0.055 }, // Berlin
+            { location: [48.135, 11.582], size: 0.04  }, // Munich
+            { location: [47.376,  8.541], size: 0.038 }, // Zurich
+            { location: [48.210, 16.360], size: 0.038 }, // Vienna
+            { location: [51.507, -0.128], size: 0.034 }, // London
+        ],
+        onRender(state) { phi += 0.0025; state.phi = phi }
+    })
+}
+
+function destroyGlobe() {
+    if (!globe) return
+    globe.destroy()
+    globe = null
+    canvas.style.opacity = '0'
+}
+
+// Two observers: one initializes early, one controls visibility + destroy
+const earlyIo = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+        clearTimeout(destroyTimer)
+        initGlobe()
+        // Fade in only when section is truly on screen
+        if (e.intersectionRatio > 0.05) canvas.style.opacity = '0.32'
+    } else {
+        canvas.style.opacity = '0'
+        // Delay destroy so brief scroll-past doesn't cause immediate recompile
+        destroyTimer = setTimeout(destroyGlobe, 800)
+    }
+}, {
+    rootMargin: '600px 0px 200px 0px',  // init 600px early, destroy 200px after leaving
+    threshold: [0, 0.05]
+})
+
+earlyIo.observe(section)
+</script>
+</body>
+</html>

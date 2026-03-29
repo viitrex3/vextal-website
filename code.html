@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vextal Studio | Designing the Digital Future</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed-variant": "#004493",
+              "secondary-fixed-dim": "#c8c6c8",
+              "on-error": "#ffffff",
+              "surface-variant": "#e2e2e4",
+              "primary-fixed-dim": "#c2c1ff",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#6664e4",
+              "surface-container-high": "#e8e8ea",
+              "surface-dim": "#d9dadc",
+              "tertiary-fixed-dim": "#adc6ff",
+              "inverse-surface": "#2f3132",
+              "on-primary-fixed-variant": "#3631b4",
+              "inverse-on-surface": "#f0f0f2",
+              "primary-fixed": "#e2dfff",
+              "surface-bright": "#f9f9fb",
+              "tertiary-fixed": "#d8e2ff",
+              "inverse-primary": "#c2c1ff",
+              "surface-container": "#eeeef0",
+              "secondary-container": "#e2dfe1",
+              "outline": "#717786",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed-variant": "#474649",
+              "surface-container-highest": "#e2e2e4",
+              "on-surface-variant": "#414755",
+              "secondary": "#5f5e60",
+              "surface": "#f9f9fb",
+              "on-secondary": "#ffffff",
+              "on-surface": "#1a1c1d",
+              "on-tertiary-fixed": "#001a41",
+              "on-error-container": "#93000a",
+              "on-primary-fixed": "#0c006a",
+              "secondary-fixed": "#e4e2e4",
+              "on-tertiary-container": "#fefcff",
+              "on-primary-container": "#fffbff",
+              "on-secondary-fixed": "#1b1b1d",
+              "error-container": "#ffdad6",
+              "outline-variant": "#c1c6d7",
+              "tertiary-container": "#0070eb",
+              "background": "#f9f9fb",
+              "on-background": "#1a1c1d",
+              "surface-container-low": "#f3f3f5",
+              "tertiary": "#0058bc",
+              "primary": "#4c4aca",
+              "on-secondary-container": "#636264",
+              "surface-tint": "#4f4ccd"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #1a1c1d 0%, #4c4aca 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(76, 74, 202, 0.08), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(76, 74, 202, 0.05), transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/20">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-950/70 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-8 py-4">
+<div class="text-2xl font-black tracking-tighter text-slate-900 dark:text-slate-50 font-headline">
+                Vextal Studio
+            </div>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-headline font-bold text-sm tracking-tight text-indigo-600 dark:text-indigo-400 border-b-2 border-indigo-600 dark:border-indigo-400 pb-1" href="#">Home</a>
+<a class="font-headline font-medium text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Services</a>
+<a class="font-headline font-medium text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Vision</a>
+<a class="font-headline font-medium text-sm tracking-tight text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors" href="#">Contact</a>
+</div>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-8 py-3 rounded-full font-label text-sm font-bold uppercase tracking-wider hover:opacity-80 transition-all duration-300 scale-95 active:scale-90">
+                Start Project
+            </button>
+</div>
+<div class="bg-gradient-to-b from-slate-900/5 to-transparent h-[1px]"></div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-40 pb-24 px-8 hero-gradient overflow-hidden">
+<div class="max-w-7xl mx-auto text-center">
+<span class="inline-block px-4 py-1.5 mb-6 rounded-full bg-secondary-container text-on-secondary-container font-label text-xs font-bold tracking-widest uppercase">
+                    The Genesis Aesthetic
+                </span>
+<h1 class="font-headline text-6xl md:text-8xl font-extrabold tracking-tighter mb-8 leading-[0.9] text-on-background">
+                    Designing the <br/>
+<span class="text-gradient">Digital Future</span>
+</h1>
+<p class="max-w-2xl mx-auto text-on-surface-variant text-lg md:text-xl font-body leading-relaxed mb-12 opacity-80">
+                    We curate high-end digital experiences that blend precision engineering with editorial soul. Elevate your brand through the lens of minimalism and power.
+                </p>
+<!-- Browser Mockup -->
+<div class="relative mt-16 mx-auto max-w-5xl group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/20 to-tertiary/20 rounded-xl blur-2xl opacity-30 transition duration-1000 group-hover:opacity-50"></div>
+<div class="relative bg-surface-container-lowest border border-outline-variant/10 rounded-xl shadow-[0_30px_60px_-15px_rgba(26,28,29,0.1)] overflow-hidden">
+<!-- Browser Header -->
+<div class="flex items-center gap-2 px-6 py-4 bg-surface-container-low border-b border-outline-variant/5">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-error/20"></div>
+<div class="w-3 h-3 rounded-full bg-primary/20"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary/20"></div>
+</div>
+<div class="mx-auto bg-surface-container-lowest px-4 py-1 rounded-md text-[10px] text-outline/50 font-mono">vextal.studio/project_01</div>
+</div>
+<!-- Hero Image Content -->
+<img alt="Creative Project View" class="w-full aspect-video object-cover" data-alt="Modern minimalist UI design layout displayed on a high-resolution screen with clean typography and soft blue and violet color palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4-_tKGqCU7gNeXcnwFwd87SRORVNFwW69l_UaKTu7BWXuwK-xWZXUxYs5n9Q5ejOoTZc9FUbh0YDm8esGKNna1g0QOlId0oUARyRL9_OY9BHqKj5wcrzquwhu-St6dN9yWlsknptlBxN8E0_BPnqwhT-CqlpZa4UEPZzhoHD1WFSPMr-VewOa15IL8w8lGgjb78BQBajL4xMFZkWxhC0vNSSyOsny9ih5h3MlBeY3thzirKvQ_p4yy2eHrRVIjm5DUcMCAbh-SQ"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section (Bento Grid) -->
+<section class="py-32 px-8 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div class="max-w-xl">
+<h2 class="font-headline text-4xl md:text-5xl font-bold tracking-tight mb-6">Mastering the Craft</h2>
+<p class="text-on-surface-variant text-lg">Our services are designed to bridge the gap between abstract vision and tangible results.</p>
+</div>
+<div class="pb-2">
+<span class="text-primary font-bold tracking-tighter text-4xl">01 //</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 h-auto">
+<!-- Website Design -->
+<div class="md:col-span-8 group relative rounded-lg overflow-hidden glass-card p-10 border border-white/20 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+<div class="flex flex-col h-full justify-between z-10 relative">
+<div>
+<span class="material-symbols-outlined text-4xl text-primary mb-6" data-icon="web">web</span>
+<h3 class="font-headline text-3xl font-bold mb-4">Website Design</h3>
+<p class="text-on-surface-variant max-w-md">Bespoke digital ecosystems tailored for high-conversion and immersive storytelling.</p>
+</div>
+<div class="mt-12 flex items-center gap-4 text-primary font-bold text-sm tracking-widest uppercase cursor-pointer">
+                            Explore Service <span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+<img class="absolute top-0 right-0 w-1/2 h-full object-cover opacity-10 group-hover:opacity-20 grayscale transition-opacity" data-alt="Minimalist abstract architectural shapes with clean lines and soft shadows in a bright airy studio environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpa1nBkejUzAqoOsqOX-nWnm8hEVX269-V8XdZqGpen8WMPtl7GkBcJoZSSOJ4E9fuLW1lBrlHc78UJqZKvfevQvqo6f_jf2YC5GoDXT6Tpu5u7pY5p4i8ZTimMkRpYoyT4sX7lB70O5rt-mB_BCzYHwuCCuvQp9rW8DfkxAjVt4zOM8b9rgNfjIYO-tv8ZKzXMflCEhFRCfF67b4OtAUHz3n1Ju77tzhudSvdodcIIi5mREorXsUCXn-2N5692cEcM28nIQi3OA"/>
+</div>
+<!-- UX Strategy -->
+<div class="md:col-span-4 glass-card p-10 rounded-lg border border-white/20 hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl">
+<span class="material-symbols-outlined text-4xl text-primary mb-6" data-icon="architecture">architecture</span>
+<h3 class="font-headline text-2xl font-bold mb-4">UX Strategy</h3>
+<p class="text-on-surface-variant mb-8">Deep psychological research meets intuitive flow to ensure your users never feel lost.</p>
+</div>
+<!-- Brand Identity -->
+<div class="md:col-span-4 glass-card p-10 rounded-lg border border-white/20 hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl">
+<span class="material-symbols-outlined text-4xl text-primary mb-6" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="font-headline text-2xl font-bold mb-4">Brand Identity</h3>
+<p class="text-on-surface-variant">Visual systems that communicate authority, luxury, and forward-thinking innovation.</p>
+</div>
+<!-- Case Study Preview -->
+<div class="md:col-span-8 bg-surface-container-high rounded-lg overflow-hidden group">
+<div class="relative h-full min-h-[300px]">
+<img class="w-full h-full object-cover transition duration-700 group-hover:scale-105" data-alt="A clean white desk with a MacBook showing a professional dashboard design with dark mode elements and soft purple accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFpVPQ02atTjfylrrepJJpDBP8e-Dmj5XP7Y0CzOcn4rvwj9aY1ikGLP66cno-NEtK9qb-g-l5um125AkaMPfjgU7LFH9gOMKZINy1fy6jA_Jy-2nCW_bDwSPXTkcPs_LDsLZFj0kiXStG0w-RqCpG67Z7NkMJ3IXSNaNPs3Ggv6_gf8TQ2hXGXoaWYMd1s48-nFuxq9EtgZ6_lj6JaZAcb88SDhFOnDw0GYR6gF35vVS96zuhIzRHadNgrq58o2Hfh36AidiRcA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/80 to-transparent flex flex-col justify-end p-10">
+<span class="text-primary-fixed font-bold text-xs uppercase tracking-widest mb-2">Featured Project</span>
+<h4 class="text-white font-headline text-2xl font-bold">Lumina Analytics Dashboard</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dark Section: The Next Horizon -->
+<section class="mt-20 py-32 bg-on-background text-white rounded-t-[3rem] relative overflow-hidden">
+<!-- Subtle Radial Glow -->
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2"></div>
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div>
+<h2 class="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter mb-8 leading-tight">
+                            The Next Horizon: <br/>
+<span class="text-primary-container">AI-Powered Creativity</span>
+</h2>
+<p class="text-slate-400 text-lg mb-10 leading-relaxed max-w-lg">
+                            We are integrating generative intelligence into the design process, allowing for infinite iterations and hyper-personalized user experiences. The future is metallic, fluid, and intelligent.
+                        </p>
+<div class="flex flex-wrap gap-6">
+<div class="flex items-center gap-3 bg-white/5 border border-white/10 px-6 py-4 rounded-xl">
+<span class="material-symbols-outlined text-primary-container" data-icon="bolt">bolt</span>
+<span class="font-label font-medium text-sm">Real-time Adaptation</span>
+</div>
+<div class="flex items-center gap-3 bg-white/5 border border-white/10 px-6 py-4 rounded-xl">
+<span class="material-symbols-outlined text-primary-container" data-icon="psychology">psychology</span>
+<span class="font-label font-medium text-sm">Predictive Layouts</span>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square bg-gradient-to-br from-primary/30 to-on-background border border-white/10 rounded-2xl overflow-hidden group">
+<img class="w-full h-full object-cover mix-blend-overlay opacity-60 group-hover:opacity-100 transition-opacity duration-700" data-alt="Abstract futuristic wave patterns with metallic violet and indigo textures glowing with soft neon lighting in a dark void" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARAOfDOT10UbmcPdp1Kof5INuo5MoF0nO_CSLVUSvhBPtsjhbNZaNxXRixXQoyvvUS8X4X1jLOTqf47LEWHnOpa_pweu-DVy38tj88fvJS_ABnac1XDPI3lGD6-tu3tIEJ08FYIM_MSkQP7k0zNePnSpYB2eIoFXg1lmcRcxHn5xA2EHWplVi0HlOCFY5N0lT56Ym52q8XDru-TihlKHSRtmoROYuV72aaucyru8PTDVcfFBEMI8swGeXRrh4IFoV4irGTu0tPJA"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-20 h-20 rounded-full bg-primary/20 backdrop-blur-xl border border-white/20 flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="play_arrow">play_arrow</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-32 px-8 text-center bg-on-background">
+<div class="max-w-4xl mx-auto">
+<h2 class="font-headline text-4xl md:text-6xl font-bold text-white mb-12 tracking-tight">Ready to manifest <br/>your vision?</h2>
+<button class="bg-gradient-to-r from-primary to-primary-container text-on-primary px-12 py-5 rounded-full font-label text-lg font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-primary/20">
+                    Start Your Project
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full rounded-t-[2rem] bg-slate-50 dark:bg-slate-900">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto px-8 py-12 gap-8">
+<div class="text-xl font-bold text-slate-900 dark:text-slate-100 font-headline">
+                Vextal Studio
+            </div>
+<div class="flex gap-8">
+<a class="font-body text-sm text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-100 hover:opacity-70" href="#">Instagram</a>
+<a class="font-body text-sm text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-100 hover:opacity-70" href="#">Dribbble</a>
+<a class="font-body text-sm text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-100 hover:opacity-70" href="#">LinkedIn</a>
+<a class="font-body text-sm text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-100 hover:opacity-70" href="#">Privacy</a>
+<a class="font-body text-sm text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors opacity-100 hover:opacity-70" href="#">Terms</a>
+</div>
+<div class="font-body text-sm text-slate-500 dark:text-slate-400">
+                © 2024 Vextal Studio. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>
